@@ -7,7 +7,8 @@ services:
       POSTGRES_PASSWORD: trustcart_dev_password
       POSTGRES_DB: trustcart
     ports:
-      - "5432:5432"
+      - "5433:5432"
+
     volumes:
       - trustcart_pgdata:/var/lib/postgresql/data
     healthcheck:

@@ -1,0 +1,36 @@
+{
+  "name": "trustcart",
+  
+  "version": "1.0.0",
+  "description": "Verifiable e-commerce backend built with TypeScript, PostgreSQL and Hedera Consensus Service",
+  "main": "index.js",
+  "scripts": {
+  "dev": "tsx watch src/server.ts",
+  "build": "tsc",
+  "start": "node dist/server.js",
+  "test": "vitest run"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IMAD0103/trustcart.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/IMAD0103/trustcart/issues"
+  },
+  "homepage": "https://github.com/IMAD0103/trustcart#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

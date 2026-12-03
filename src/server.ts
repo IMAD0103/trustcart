@@ -1,11 +1,7 @@
-import Fastify from "fastify";
+import "dotenv/config";
+import { buildApp } from "./app.js";
 
-const app = Fastify({ logger: true });
-
-app.get("/health", async () => {
-  return { status: "ok", service: "trustcart" };
-});
-
+const app = buildApp();
 const port = Number(process.env.PORT ?? 3000);
 
 try {

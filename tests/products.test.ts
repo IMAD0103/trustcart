@@ -1,8 +1,16 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
+import { pool } from "../src/db/client.js";
 import { productRepository } from "../src/modules/products/product.repository.js";
 
-beforeEach(() => productRepository.clear());
+beforeAll(async () => {
+  await productRepository.clear();
+});
+
+afterAll(async () => {
+  await productRepository.clear();
+  await pool.end();
+});
 
 describe("products API", () => {
   it("creates a product", async () => {
@@ -10,10 +18,16 @@ describe("products API", () => {
     const res = await app.inject({
       method: "POST",
       url: "/products",
-      payload: { name: "Mechanical Keyboard", priceCents: 8900, stock: 25 },
+      payload: {
+        name: "Mechanical Keyboard",
+        description: "A mechanical keyboard",
+        priceCents: 8900,
+        stock: 25,
+      },
     });
     expect(res.statusCode).toBe(201);
     expect(res.json().name).toBe("Mechanical Keyboard");
+    expect(res.json().description).toBe("A mechanical keyboard");
   });
 
   it("rejects invalid data", async () => {

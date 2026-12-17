@@ -1,28 +1,24 @@
-import { randomUUID } from "node:crypto";
-import type { CreateProductInput, Product } from "./product.schema.js";
-
-const products = new Map<string, Product>();
+import { eq } from "drizzle-orm";
+import { db } from "../../db/client.js";
+import { products } from "../../db/schema.js";
+import type { CreateProductInput } from "./product.schema.js";
 
 export const productRepository = {
-  list(): Product[] {
-    return [...products.values()];
+  async list() {
+    return db.select().from(products);
   },
 
-  findById(id: string): Product | undefined {
-    return products.get(id);
+  async findById(id: string) {
+    const [row] = await db.select().from(products).where(eq(products.id, id)).limit(1);
+    return row;
   },
 
-  create(input: CreateProductInput): Product {
-    const product: Product = {
-      ...input,
-      id: randomUUID(),
-      createdAt: new Date().toISOString(),
-    };
-    products.set(product.id, product);
-    return product;
+  async create(input: CreateProductInput) {
+    const [row] = await db.insert(products).values(input).returning();
+    return row;
   },
 
-  clear(): void {
-    products.clear();
+  async clear() {
+    await db.delete(products);
   },
 };

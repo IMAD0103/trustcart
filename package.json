@@ -25,6 +25,8 @@
   },
   "homepage": "https://github.com/IMAD0103/trustcart#readme",
   "dependencies": {
+    "@fastify/jwt": "^10.2.9",
+    "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "fastify": "^5.12.8",
@@ -32,6 +34,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "dotenv-cli": "^11.1.0",

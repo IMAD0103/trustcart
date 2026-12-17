@@ -1,3 +1,4 @@
+import { requireAdmin } from "../auth/guards.js";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { productRepository } from "./product.repository.js";
@@ -20,7 +21,7 @@ export async function productRoutes(app: FastifyInstance) {
     return product;
   });
 
-  app.post("/", async (req, reply) => {
+   app.post("/", { preHandler: [requireAdmin] }, async (req, reply) => {
     const parsed = createProductSchema.safeParse(req.body);
     if (!parsed.success) {
       return reply
